@@ -1,20 +1,19 @@
-# SteamCDN "clienticon" Tool
+<h1 align="center">SteamCDN "clienticon" Tool</h1>
+<p align="center">Download missing Steam shortcut icons for the games and applications in your library.</p>
 
-A Python-based tool that fetches client icons for all games and applications in your Steam library directly from Steam. Useful for restoring original Steam shortcut icons on your desktop.
+If you already have a list of Steam app IDs, put one ID per line in `app_ids.txt` and [download the icons](#download-the-icons-from-steam). You only need a Steam Web API key to build the list from your account.
 
-My tool DO NOT SCRAPE from SteamDB as that is against SteamDB rules stated [here](https://steamdb.info/faq/#can-i-use-auto-refreshing-plugins-or-automatically-scrape-crawl-steamdb). Instead it fetches the icon directly from Steam's CDN URL, the only contribution that SteamDB had to do with this project is for me to understand the structure of how Steam store their clienticon in their url.
+The tool queries SteamCMD for the icon identifier and downloads the file from Steam's CDN. I used SteamDB to understand how Steam constructs the URL. The script makes no requests to SteamDB.
 
----
-
-## 📌 Requirements
+## Requirements
 
 - [SteamCMD](https://developer.valvesoftware.com/wiki/SteamCMD#Downloading_SteamCMD) (must be added to your PATH)
-- [Python](https://www.python.org/downloads/) or [Miniconda](https://docs.conda.io/en/latest/miniconda.html)
-- Python dependencies listed in `requirements.txt`
+- [Python](https://www.python.org/downloads/) or [Miniconda](https://docs.conda.io/en/latest/miniconda.html). The [mise configuration](mise.toml) selects Python 3.11.
+- Python packages listed in [requirements.txt](requirements.txt)
 
 ---
 
-## ⚙️ Installation & Setup
+## Installation & Setup
 
 ### 1. SteamCMD
 
@@ -31,16 +30,16 @@ pip install -r requirements.txt
 
 ---
 
-## 🔑 Configuration
+## Configuration
 
 ### Step 1: Steam Web API Key & Steam64 ID
 
 - Register your Steam Web API Key from:
-  [https://steamcommunity.com/dev/apikey](https://steamcommunity.com/dev/apikey)  
+  [Steam Web API key registration](https://steamcommunity.com/dev/apikey)
   *(Any domain name is acceptable.)*
 
 - Obtain your Steam64 ID from:
-  [https://steamid.xyz](https://steamid.xyz)
+  [Steam ID lookup](https://steamid.xyz)
 
 ### Step 2: Populate Owned Games List
 
@@ -55,10 +54,10 @@ python get_owned_app_ids.py
 
 ---
 
-## 🚀 Fetching Icons from SteamDB
+## Download the icons from Steam
 
-- Copy contents from `owned_app_ids.txt` into `app_ids.txt`.
-- Run the main scraper script:
+If you used the account lookup, copy `owned_app_ids.txt` to `app_ids.txt`. Otherwise, keep your own list. The script saves the downloaded files in `icons/`.
+- Run the download script:
 
 ```bash
 python main.py
@@ -68,11 +67,11 @@ python main.py
 
 ---
 
-## 🖼️ Applying the Icons
+## Applying the Icons
 
 After downloading is complete:
 
-- Copy all downloaded icons from the scraper's output folder into your Steam icons folder. Default Steam directory:
+- Copy all downloaded icons from the `icons` folder into your Steam icons folder. Default Steam directory:
 
 ```
 C:\Program Files (x86)\Steam\steam\games
@@ -82,7 +81,7 @@ C:\Program Files (x86)\Steam\steam\games
 
 ---
 
-## 🛠️ Troubleshooting
+## Troubleshooting
 
 If shortcuts are still missing icons:
 
@@ -97,3 +96,7 @@ If shortcuts are still missing icons:
      ```
   3. Locate and delete the file `IconCache.db`.
   4. Open Task Manager (`Ctrl + Shift + Esc`), find `explorer.exe` under the Processes tab, select it, and click **Restart**.
+
+## License
+
+See the [Apache License 2.0](LICENSE).
